@@ -1,4 +1,4 @@
-﻿// Smoke tests for the 3D models and the engine simulator, run in Node without a browser.
+// Smoke tests for the 3D models and the engine simulator, run in Node without a browser.
 // They build every model, apply every option value, and open and close every moving part.
 // WebGL is not used. Only geometry and the model API are checked. Run with: npm test
 // Browser-only behaviour (drawing, sound, layout) is NOT covered here.

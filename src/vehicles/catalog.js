@@ -1,4 +1,4 @@
-﻿// Vehicle catalog. Pure data: no three.js or DOM imports, so it can be tested in Node.
+// Vehicle catalog. Pure data: no three.js or DOM imports, so it can be tested in Node.
 // To add a vehicle: add an entry to VEHICLES, a builder to src/three/models.js,
 // and an engine profile to src/audio/engineProfiles.js if it needs its own sound.
 //

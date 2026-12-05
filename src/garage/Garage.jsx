@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, OPTIONS, VEHICLES, VEHICLE_BY_ID, defaultConfig, stockConfig } from '../vehicles/catalog.js';
 import { createEngineSim } from '../audio/engineSim.js';
 import { setTruckIdleMuted } from '../audio.js';

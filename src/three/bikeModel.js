@@ -1,4 +1,4 @@
-﻿// Procedural superbike, Panigale-inspired (original design). Exposed trellis frame, V4 engine,
+// Procedural superbike, Panigale-inspired (original design). Exposed trellis frame, V4 engine,
 // chain and sprockets, racing suspension and brakes, a fairing with optional winglets,
 // and a windscreen and exhaust that change with the config.
 // Metres, +X forward, +Y up. Wheels sit on y = 0.

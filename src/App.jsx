@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { GALLERY, SITE, SPECS, TRUCKS } from './config.js';
 import { boom, rev, setSound } from './audio.js';
 import Garage from './garage/Garage.jsx';

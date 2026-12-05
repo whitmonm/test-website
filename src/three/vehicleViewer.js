@@ -1,4 +1,4 @@
-﻿// Vehicle viewer: one canvas that shows whichever vehicle model is loaded.
+// Vehicle viewer: one canvas that shows whichever vehicle model is loaded.
 // It handles lighting, the floor, camera presets, drag and arrow-key rotation, a cinematic
 // showcase, and day and night. It knows nothing about a specific vehicle: it only uses the model API
 // (root, size, focus, applyConfig, setDoor, setLights, spin, dispose).

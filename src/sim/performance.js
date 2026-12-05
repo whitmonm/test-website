@@ -1,4 +1,4 @@
-﻿// SIMULATED performance model.
+// SIMULATED performance model.
 //
 // Every number here is an estimate from simple physics (drag, rolling resistance,
 // tyre grip, gear ratios, a torque curve with turbo lag). None of it is measured on a
