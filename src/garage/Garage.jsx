@@ -182,6 +182,7 @@ export default function Garage({ soundOn }) {
   const [tab, setTab] = useState('customise');
   const [preset, setPreset] = useState('three-quarter');
   const [night, setNight] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const [showcase, setShowcase] = useState(false);
   const [viewerReady, setViewerReady] = useState(false);
   const [webglError, setWebglError] = useState(false);
@@ -284,6 +285,10 @@ export default function Garage({ soundOn }) {
   useEffect(() => {
     viewerRef.current?.setNight(night);
   }, [night]);
+
+  useEffect(() => {
+    viewerRef.current?.setZoom(zoom);
+  }, [zoom, viewerReady]);
 
   useEffect(() => {
     viewerRef.current?.setShowcase(showcase);
@@ -538,6 +543,11 @@ export default function Garage({ soundOn }) {
               {PRESETS.map(([id, label]) => (
                 <button key={id} aria-pressed={preset === id} onClick={() => setPreset(id)}>{label}</button>
               ))}
+              <div className="gx-zoom" role="group" aria-label="Zoom">
+                <button aria-label="Zoom out" onClick={() => setZoom((z) => clamp(+(z - 0.25).toFixed(2), 0.5, 3))}>−</button>
+                <button onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
+                <button aria-label="Zoom in" onClick={() => setZoom((z) => clamp(+(z + 0.25).toFixed(2), 0.5, 3))}>+</button>
+              </div>
               <button aria-pressed={night} onClick={() => setNight((n) => !n)}>{night ? 'Night' : 'Day'}</button>
               <button aria-pressed={showcase} onClick={() => setShowcase((s) => !s)}>{showcase ? 'Exit showcase' : 'Showcase'}</button>
             </div>
@@ -762,5 +772,6 @@ export default function Garage({ soundOn }) {
     </section>
   );
 }
+
 
 

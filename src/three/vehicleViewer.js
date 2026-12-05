@@ -1,4 +1,4 @@
-// Vehicle viewer: one canvas that shows whichever vehicle model is loaded.
+﻿// Vehicle viewer: one canvas that shows whichever vehicle model is loaded.
 // It handles lighting, the floor, camera presets, drag and arrow-key rotation, a cinematic
 // showcase, and day and night. It knows nothing about a specific vehicle: it only uses the model API
 // (root, size, focus, applyConfig, setDoor, setLights, spin, dispose).
@@ -64,6 +64,7 @@ export function createVehicleViewer(canvas, { low = false, reduced = false } = {
     last: 0,
     size: '',
     showcaseClock: 0,
+    zoom: 1,
   };
   const cam = { pos: new THREE.Vector3(0, 1, 8), target: new THREE.Vector3(0, 0.6, 0), ready: false };
   const goal = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
@@ -80,7 +81,7 @@ export function createVehicleViewer(canvas, { low = false, reduced = false } = {
     const fit = Math.max(1, 1.5 / camera.aspect);
     const dir = new THREE.Vector3(...p.dir).normalize();
     goal.target.copy(focus);
-    goal.pos.copy(focus).addScaledVector(dir, radius * p.k * fit);
+    goal.pos.copy(focus).addScaledVector(dir, (radius * p.k * fit) / state.zoom);
   }
 
   function setLighting() {
@@ -193,6 +194,13 @@ export function createVehicleViewer(canvas, { low = false, reduced = false } = {
     wake();
   };
   const keydown = (e) => {
+    if (e.key === '+' || e.key === '=' || e.key === '-') {
+      e.preventDefault();
+      state.zoom = Math.min(3, Math.max(0.5, state.zoom * (e.key === '-' ? 0.8 : 1.25)));
+      computeGoal();
+      wake();
+      return;
+    }
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
     state.yaw += e.key === 'ArrowLeft' ? -0.2 : 0.2;
@@ -238,6 +246,12 @@ export function createVehicleViewer(canvas, { low = false, reduced = false } = {
       wake();
     },
     getPreset: () => state.preset,
+    setZoom(z) {
+      state.zoom = Math.min(3, Math.max(0.5, z));
+      computeGoal();
+      wake();
+    },
+    getZoom: () => state.zoom,
     setShowcase(on) {
       state.showcase = on;
       state.showcaseClock = 0;
@@ -280,3 +294,4 @@ export function createVehicleViewer(canvas, { low = false, reduced = false } = {
     },
   };
 }
+
