@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useRef, useState } from 'react';
 import { GALLERY, SITE, SPECS, TRUCKS } from './config.js';
 import { boom, rev, setSound } from './audio.js';
+import Garage from './garage/Garage.jsx';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const low = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4;
-const LINKS = [['home', 'Home'], ['trucks', 'Trucks'], ['gallery', 'Gallery'], ['about', 'About'], ['contact', 'Contact']];
+const LINKS = [['home', 'Home'], ['trucks', 'Trucks'], ['garage', 'Garage'], ['gallery', 'Gallery'], ['about', 'About'], ['contact', 'Contact']];
 
 /** True once the element has scrolled into view */
 function useSeen(threshold = 0.2) {
@@ -360,6 +361,7 @@ export default function App() {
       <main>
         <Hero onProgress={setProgress} onReady={onReady} ready={ready} />
         <Trucks />
+        <Garage soundOn={sound} />
         <Gallery />
         <About />
         <Contact />
@@ -371,3 +373,5 @@ export default function App() {
     </>
   );
 }
+
+

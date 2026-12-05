@@ -12,15 +12,20 @@ function setup() {
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
 }
 
+let idleMute;
+
 function startEngine() {
   const out = ctx.createGain();
   out.gain.value = 0.13;
+  // Separate mute node, so the idle can be silenced while a garage engine plays
+  idleMute = ctx.createGain();
+  idleMute.gain.value = 1;
   const shaper = ctx.createWaveShaper();
   shaper.curve = Float32Array.from({ length: 257 }, (_, i) => Math.tanh(((i - 128) / 128) * 3.5));
   const lp = ctx.createBiquadFilter();
   lp.type = 'lowpass';
   lp.frequency.value = 520;
-  shaper.connect(lp).connect(out).connect(master);
+  shaper.connect(lp).connect(out).connect(idleMute).connect(master);
   const oscs = [[1, 'sawtooth', 0.5], [0.5, 'square', 0.38], [1.51, 'sawtooth', 0.2], [0.25, 'triangle', 0.5]].map(([m, type, g]) => {
     const o = ctx.createOscillator();
     o.type = type;
@@ -80,12 +85,23 @@ export function boom() {
   s.stop(t + 1.6);
 }
 
+/** Shared audio graph for other modules. Creates the context if needed, without starting the idle. */
+export function ensureAudio() {
+  if (!ctx) setup();
+  return { ctx, master, noise: noiseBuf };
+}
+
+/** Silence or restore the built-in truck idle, e.g. while a garage engine is playing. */
+export function setTruckIdleMuted(muted) {
+  if (idleMute && ctx) idleMute.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.05);
+}
+
 export async function setSound(on) {
   if (!ctx) {
     if (!on) return;
     setup();
-    startEngine();
   }
+  if (!engine) startEngine();
   if (on) {
     await ctx.resume();
     master.gain.setTargetAtTime(0.6, ctx.currentTime, 0.08);

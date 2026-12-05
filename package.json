@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "built-for-chaos",
   "private": true,
   "version": "0.1.0",
@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node tests/sim.test.mjs && node tests/models.test.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",
@@ -20,3 +21,5 @@
     "vite": "^8.4.1"
   }
 }
+
+

@@ -31,3 +31,37 @@ Connect the GitHub repository in Cloudflare Pages and use:
 - Node version: read from `.node-version`
 
 No environment variables or secrets are needed. After that, each push to the production branch deploys automatically.
+
+## Garage: vehicle configurator and simulator
+
+The Garage section (`#garage`) has three categories: Trucks, Cars and Motorcycles. The initial set is:
+
+- **Trophy truck** (the existing HAVOC, CINDER and NIGHTFALL concepts)
+- **BOXER RALLY**, a turbocharged flat-four rally car
+- **STRATO V10**, a naturally aspirated V10 track supercar
+- **KORA V4 R**, a V4 superbike
+
+What it does:
+
+- **3D viewer:** camera presets, drag or arrow-key rotation, a cinematic showcase that cycles camera angles, and day and night lighting. Doors, hood and engine cover open on the cars. Headlights and brake lights toggle.
+- **Customisation:** paint, livery, carbon finish, wheels, tyres, brakes, ride height, exhaust, induction, rear wing, winglets, windscreen and sprocket. All options come from one shared list in `src/vehicles/catalog.js`.
+- **Engine audio:** each engine is synthesised in Web Audio (`src/audio/`). Throttle response, gear shifts, a quickshifter cut, throttle-lift crackles, overrun pops and turbo whistle all follow the engine's profile. Exhaust choice changes the sound.
+- **Performance:** every figure is a **SIMULATED** estimate from a simple physics model (`src/sim/performance.js`). It is not measured on a real vehicle, and the UI labels it that way.
+- **Testing:** stationary revs, a simulated dyno run, a simulated acceleration run, manual gear changes and an exhaust comparison.
+- **Garage:** saved builds in this browser's localStorage. You can load, rename, duplicate, delete and compare two builds. Nothing is sent to a server.
+
+Not built yet:
+
+- The circuit environment (grandstands, pit garages, tyre marks). The viewer uses a plain stage.
+- Opening panels on the superbike and the trophy truck.
+- Recorded engine sounds. All audio is synthesised.
+
+### Tests
+
+`npm test` runs two suites in Node: the simulation tests and the model and engine smoke tests. They don't cover drawing, sound or layout, so check those in a browser.
+
+### Adding a vehicle
+
+1. Add an entry to `VEHICLES` in `src/vehicles/catalog.js`.
+2. Add its model. A car is a spec entry in `src/three/carModel.js`. A bike or truck gets its own builder. Register it in `src/three/models.js`.
+3. Pick an engine profile in `src/audio/engineProfiles.js`, or add a new one.
